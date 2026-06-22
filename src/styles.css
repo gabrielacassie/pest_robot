@@ -1,0 +1,108 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-amber: var(--amber);
+  --color-amber-soft: var(--amber-soft);
+  --color-teal: var(--teal);
+  --color-teal-soft: var(--teal-soft);
+  --color-leaf: var(--leaf);
+  --color-leaf-soft: var(--leaf-soft);
+  --color-leaf-border: var(--leaf-border);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+}
+
+:root {
+  --radius: 0.75rem;
+  --background: oklch(0.99 0.01 145);
+  --foreground: oklch(0.22 0.03 260);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.22 0.03 260);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.22 0.03 260);
+  --primary: oklch(0.62 0.17 145);          /* #16A34A */
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.96 0.02 145);
+  --secondary-foreground: oklch(0.30 0.05 145);
+  --muted: oklch(0.96 0.01 250);
+  --muted-foreground: oklch(0.55 0.02 260);
+  --accent: oklch(0.94 0.04 145);
+  --accent-foreground: oklch(0.30 0.05 145);
+  --destructive: oklch(0.60 0.22 27);       /* #DC2626 */
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(0.92 0.01 250);
+  --input: oklch(0.92 0.01 250);
+  --ring: oklch(0.62 0.17 145);
+
+  --leaf: oklch(0.62 0.17 145);
+  --leaf-soft: oklch(0.97 0.04 145);        /* #F0FDF4 */
+  --leaf-border: oklch(0.85 0.13 145);      /* #86EFAC */
+  --amber: oklch(0.74 0.16 70);             /* #F59E0B */
+  --amber-soft: oklch(0.96 0.07 90);        /* #FEF3C7 */
+  --teal: oklch(0.58 0.10 195);             /* #0D9488 */
+  --teal-soft: oklch(0.96 0.03 195);
+  --danger: oklch(0.60 0.22 27);
+  --danger-soft: oklch(0.97 0.03 27);       /* #FEF2F2 */
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  body { background-color: var(--color-background); color: var(--color-foreground); }
+}
+
+/* Scanning beam */
+@keyframes scan-beam {
+  0% { transform: translateY(-10%); }
+  100% { transform: translateY(110%); }
+}
+.scan-beam {
+  animation: scan-beam 1.8s linear infinite;
+  background: linear-gradient(90deg, transparent, oklch(0.62 0.17 145 / 0.9), transparent);
+  box-shadow: 0 0 18px 4px oklch(0.62 0.17 145 / 0.6);
+}
+
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 oklch(0.62 0.17 145 / 0.55); }
+  70% { box-shadow: 0 0 0 10px oklch(0.62 0.17 145 / 0); }
+  100% { box-shadow: 0 0 0 0 oklch(0.62 0.17 145 / 0); }
+}
+.pulse-ring { animation: pulse-ring 2s infinite; }
+
+@keyframes live-pulse {
+  0%,100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.live-dot { animation: live-pulse 1.2s ease-in-out infinite; }
+
+@media print {
+  header, .no-print { display: none !important; }
+  .result-panel { width: 100% !important; border: none !important; }
+}
